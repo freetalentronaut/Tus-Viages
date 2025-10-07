@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tus Viages — Your Travel Buddy | Siliguri</title>
+  <meta name="description" content="Tus Viages - Registered travel agency in Siliguri. Customized packages across Sikkim, Darjeeling, Meghalaya, Bhutan, Nepal, Andaman, Himachal, Kashmir, Rajasthan, Bali, Singapore, Dubai and more. Over 500 partner hotels." />
+  <meta name="author" content="Tus Viages - Siliguri" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Theme: deep blue + black glossy */
+    :root{
+      --bg-dark: #020406;
+      --glossy-blue: #05283a;
+      --accent: #08a0e0;
+      --accent-2: #0ea5c9;
+      --muted: #9aa8b2;
+      --card: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+    }
+
+    html,body { height: 100%; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(8,30,45,0.6), rgba(0,0,0,0.75) 40%), linear-gradient(180deg, var(--bg-dark), #000);
+      color: #e6f7ff;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      overflow-x: hidden;
+    }
+
+    /* glossy header */
+    header { backdrop-filter: blur(6px); background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(2,8,12,0.5)); border-bottom: 1px solid rgba(255,255,255,0.03); }
+
+    /* cards */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(3,8,12,0.6);
+    }
+
+    /* Floating Talentronaut promo */
+    .talent-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      width: 88px;
+      height: 88px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius: 14px;
+      background: linear-gradient(135deg,#022c3b,#024b6e);
+      box-shadow: 0 20px 50px rgba(2,12,20,0.7);
+      border: 3px solid rgba(255,255,255,0.03);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .talent-float img { width:70px; height:70px; object-fit:cover; border-radius:10px; }
+    .talent-float:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 30px 80px rgba(2,12,20,0.85); }
+
+    /* hero accent gradient text */
+    .hero-gradient { background: linear-gradient(90deg,#06b6d4,#0ea5e9); -webkit-background-clip: text; background-clip:text; color: transparent; font-family: 'Playfair Display', serif; }
+
+    /* CTA pulse */
+    .cta-pulse {
+      animation: pulse 3.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(14,165,233,0.16); }
+      70% { box-shadow: 0 0 0 14px rgba(14,165,233,0); }
+      100% { box-shadow: 0 0 0 0 rgba(14,165,233,0); }
+    }
+
+    /* small utility */
+    .muted { color: var(--muted); }
+    .lift { transition: transform .28s ease, box-shadow .28s ease; }
+    .lift:hover { transform: translateY(-8px); box-shadow: 0 30px 80px rgba(2,8,15,0.6); }
+    .img-hover { transition: transform .5s cubic-bezier(.2,.9,.2,1), box-shadow .4s; }
+    .img-hover:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 80px rgba(3,8,15,0.65); }
+
+    .underline-anim { position: relative; display:inline-block; }
+    .underline-anim::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:3px; background:var(--accent); transition: width .28s ease; border-radius:3px; }
+    .underline-anim:hover::after { width:100%; }
+
+    /* reveal */
+    .reveal { opacity:0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.show { opacity:1; transform: translateY(0); }
+
+    /* decorative gradient line */
+    .grad-line { height:4px; border-radius:9999px; background: linear-gradient(90deg, rgba(6,182,212,0.9), rgba(14,165,233,0.8)); }
+
+    /* mobile nav */
+    #mobileMenu { transition: max-height .28s ease, opacity .28s ease; overflow:hidden; }
+
+    /* map placeholder responsiveness */
+    .map-wrap iframe { width:100%; height:100%; min-height:220px; border:0; border-radius:10px; }
+
+    /* Testimonials quote style */
+    .quote-mark { font-size: 32px; line-height:0.7; color: rgba(14,165,233,0.15); }
+
+    /* footer link hover */
+    .footer-link:hover { color: #9be7ff; text-decoration: underline; }
+
+    /* respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING TALENTRONAUT ICON (links to Talentronaut) -->
+  <a class="talent-float" href="https://www.talentronaut.in/" target="_blank" rel="noopener noreferrer" aria-label="Talentronaut - Designed by">
+    <img src="logo.jpg" alt="Tus Viages logo" onerror="this.onerror=null; this.src='/mnt/data/d2bad654-be07-42d3-82f5-d4fc5f656c16.png'">
+  </a>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" class="flex items-center gap-3">
+          <img src="companylogo.jpg" alt="Tus Viages logo" class="h-14 w-14 rounded-md object-contain shadow-lg" onerror="this.onerror=null; this.src='/mnt/data/d2bad654-be07-42d3-82f5-d4fc5f656c16.png'">
+          <div>
+            <div class="font-semibold text-xl text-white">Tus Viages</div>
+            <div class="text-xs muted">Your Travel Buddy — Siliguri</div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-sm">
+          <a href="#about" class="hover:text-white muted">About</a>
+          <a href="#destinations" class="hover:text-white muted">Destinations</a>
+          <a href="#itineraries" class="hover:text-white muted">Itineraries</a>
+          <a href="#hotels" class="hover:text-white muted">Hotels</a>
+          <a href="#testimonials" class="hover:text-white muted">Testimonials</a>
+          <a href="#contact" class="hover:text-white muted">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#booking" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#0ea5c9] to-[#06b6d4] text-black font-semibold shadow-md cta-pulse">Book Now</a>
+
+          <button id="mobileBtn" aria-expanded="false" class="lg:hidden p-2 rounded-md text-white hover:bg-white/5">
+            <svg id="iconOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/></svg>
+            <svg id="iconClose" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" viewBox="0 0 20 20" fill="currentColor"><path d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- mobile menu -->
+      <div id="mobileMenu" class="lg:hidden hidden">
+        <div class="py-3 space-y-1">
+          <a href="#about" class="block px-3 py-2 rounded-md text-base hover:bg-white/5">About</a>
+          <a href="#destinations" class="block px-3 py-2 rounded-md text-base hover:bg-white/5">Destinations</a>
+          <a href="#itineraries" class="block px-3 py-2 rounded-md text-base hover:bg-white/5">Itineraries</a>
+          <a href="#hotels" class="block px-3 py-2 rounded-md text-base hover:bg-white/5">Hotels</a>
+          <a href="#testimonials" class="block px-3 py-2 rounded-md text-base hover:bg-white/5">Testimonials</a>
+          <a href="#booking" class="block px-3 py-2 rounded-md text-base hover:bg-white/5">Book</a>
+          <a href="#contact" class="block px-3 py-2 rounded-md text-base hover:bg-white/5">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="home" class="pt-12 pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div data-aos="fade-right" class="reveal">
+            <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+              Welcome to <span class="hero-gradient">Tus Viages</span>
+            </h1>
+            <p class="mt-4 text-lg muted max-w-2xl">
+              Expertise. Personalization. Unforgettable Journeys.
+              Tus Viages is a registered tour & travel company in Siliguri. We craft bespoke packages across Sikkim, Darjeeling, Bhutan, Nepal, Andaman, Himachal, Kashmir, Rajasthan, Bali, Singapore, Dubai and many more.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#itineraries" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#06b6d4] to-[#0ea5c9] text-black font-semibold shadow-md lift">Explore Itineraries</a>
+              <a href="#destinations" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/10 text-white lift">Popular Destinations</a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-transparent border border-white/6 text-white muted">Contact Us</a>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3 max-w-xl">
+              <div class="glass p-4 rounded-lg">
+                <div class="text-xs muted">Years of Experience</div>
+                <div class="text-xl font-semibold">10+</div>
+              </div>
+              <div class="glass p-4 rounded-lg">
+                <div class="text-xs muted">Partner Hotels</div>
+                <div class="text-xl font-semibold">500+</div>
+              </div>
+            </div>
+          </div>
+
+          <div data-aos="fade-left" class="reveal">
+            <div class="glass p-0 rounded-2xl overflow-hidden">
+              <img class="w-full object-cover h-80 img-hover" src="mountain.jpg" alt="mountain travel">
+              <div class="p-6">
+                <div class="text-sm muted">Featured Package</div>
+                <h3 class="text-xl font-semibold">Sikkim & Darjeeling — 7 Days</h3>
+                <p class="mt-2 muted text-sm">Trek, tea gardens, cultural experiences, and scenic panoramas. Tailored stays at boutique hotels.</p>
+                <div class="mt-4 flex gap-3">
+                  <a href="#itineraries" class="text-sm px-4 py-2 rounded-md bg-[#06b6d4] text-black font-semibold">View Itinerary</a>
+                  <a href="#booking" class="text-sm px-4 py-2 rounded-md border border-white/8">Enquire</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div class="glass p-3 rounded-lg text-center lift">
+                <div class="text-sm muted">Tailor-made</div>
+                <div class="font-semibold">Custom Packages</div>
+              </div>
+              <div class="glass p-3 rounded-lg text-center lift">
+                <div class="text-sm muted">Support</div>
+                <div class="font-semibold">24/7 Assistance</div>
+              </div>
+              <div class="glass p-3 rounded-lg text-center lift">
+                <div class="text-sm muted">Trust</div>
+                <div class="font-semibold">Licensed DMC</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 grad-line rounded-full"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="pt-12 pb-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div data-aos="fade-up" class="reveal">
+            <img src="https://images.unsplash.com/photo-1500336624523-d727130c3328?q=80&w=1400&auto=format&fit=crop" alt="travel agency" class="rounded-2xl object-cover h-96 w-full img-hover shadow-lg">
+          </div>
+          <div data-aos="fade-left" class="reveal">
+            <h2 class="text-3xl font-semibold">About Tus Viages</h2>
+            <p class="mt-4 muted">
+              Tus Viages is your premier travel partner from Siliguri — crafting personalized and immersive journeys across the Indian Himalayas, Northeast, the Andaman islands, the deserts of Rajasthan, and international escapes. As a registered travel company and DMC for regions like Sikkim & Bhutan, we leverage local expertise, trusted hotel partnerships, and seamless logistics to create memorable, worry-free travel.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-sm">
+              <li>• Customized Package Tours — tailored to your dates and interests.</li>
+              <li>• Passport assistance and international bookings.</li>
+              <li>• Premium transport arrangements and handpicked hotels (500+ partners).</li>
+              <li>• Personalized attention from planning to trip completion.</li>
+            </ul>
+
+            <div class="mt-6 flex gap-3">
+              <a href="#itineraries" class="px-4 py-2 rounded-md bg-gradient-to-r from-[#06b6d4] to-[#0ea5c9] text-black font-semibold">View Packages</a>
+              <a href="#contact" class="px-4 py-2 rounded-md border border-white/8 muted">Get in touch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS GRID -->
+    <section id="destinations" class="pt-12 pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-semibold">Popular Destinations</h3>
+          <div class="text-sm muted">From India to Southeast Asia — curated experiences</div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Destination card repeated many times -->
+          <article data-aos="zoom-in" class="glass rounded-2xl overflow-hidden lift reveal">
+            <img class="w-full h-40 object-cover" src="sikkim.jpeg" alt="Sikkim">
+            <div class="p-4">
+              <h4 class="font-semibold">Sikkim</h4>
+              <p class="text-sm muted mt-1">Tea valleys, monasteries, and alpine panoramas.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a href="#itineraries" class="text-xs px-3 py-2 rounded-full bg-[#06b6d4] text-black">Explore</a>
+                <span class="text-xs muted">Packages from Siliguri</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-aos="zoom-in" data-aos-delay="40" class="glass rounded-2xl overflow-hidden lift reveal">
+            <img class="w-full h-40 object-cover" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop" alt="Darjeeling">
+            <div class="p-4">
+              <h4 class="font-semibold">Darjeeling</h4>
+              <p class="text-sm muted mt-1">Tea estates and toy trains.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a href="#itineraries" class="text-xs px-3 py-2 rounded-full bg-[#06b6d4] text-black">Explore</a>
+                <span class="text-xs muted">Day-trips & multi-day tours</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-aos="zoom-in" data-aos-delay="80" class="glass rounded-2xl overflow-hidden lift reveal">
+            <img class="w-full h-40 object-cover" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200&auto=format&fit=crop" alt="Meghalaya">
+            <div class="p-4">
+              <h4 class="font-semibold">Meghalaya</h4>
+              <p class="text-sm muted mt-1">Living root bridges and waterfalls.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a href="#itineraries" class="text-xs px-3 py-2 rounded-full bg-[#06b6d4] text-black">Explore</a>
+                <span class="text-xs muted">Adventure & nature</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-aos="zoom-in" data-aos-delay="120" class="glass rounded-2xl overflow-hidden lift reveal">
+            <img class="w-full h-40 object-cover" src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?q=80&w=1200&auto=format&fit=crop" alt="Andaman">
+            <div class="p-4">
+              <h4 class="font-semibold">Andaman</h4>
+              <p class="text-sm muted mt-1">Clear waters and coral reefs.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a href="#itineraries" class="text-xs px-3 py-2 rounded-full bg-[#06b6d4] text-black">Explore</a>
+                <span class="text-xs muted">Beaches & diving</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- second row -->
+          <article data-aos="zoom-in" data-aos-delay="160" class="glass rounded-2xl overflow-hidden lift reveal">
+            <img class="w-full h-40 object-cover" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop" alt="Uttarakhand">
+            <div class="p-4">
+              <h4 class="font-semibold">Uttarakhand</h4>
+              <p class="text-sm muted mt-1">Himalayan treks and spiritual routes.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a href="#itineraries" class="text-xs px-3 py-2 rounded-full bg-[#06b6d4] text-black">Explore</a>
+                <span class="text-xs muted">Pilgrimage & nature</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-aos="zoom-in" data-aos-delay="200" class="glass rounded-2xl overflow-hidden lift reveal">
+            <img class="w-full h-40 object-cover" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="Himachal">
+            <div class="p-4">
+              <h4 class="font-semibold">Himachal</h4>
+              <p class="text-sm muted mt-1">Hill stations and scenic valleys.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a href="#itineraries" class="text-xs px-3 py-2 rounded-full bg-[#06b6d4] text-black">Explore</a>
+                <span class="text-xs muted">Trekking & leisure</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-aos="zoom-in" data-aos-delay="240" class="glass rounded-2xl overflow-hidden lift reveal">
+            <img class="w-full h-40 object-cover" src="sikkim.jpeg" alt="Kashmir">
+            <div class="p-4">
+              <h4 class="font-semibold">Kashmir</h4>
+              <p class="text-sm muted mt-1">Valleys, lakes and houseboats.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a href="#itineraries" class="text-xs px-3 py-2 rounded-full bg-[#06b6d4] text-black">Explore</a>
+                <span class="text-xs muted">Luxury stays available</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-aos="zoom-in" data-aos-delay="280" class="glass rounded-2xl overflow-hidden lift reveal">
+            <img class="w-full h-40 object-cover" src="https://images.unsplash.com/photo-1505765059364-8b0b9b3a0d02?q=80&w=1200&auto=format&fit=crop" alt="Rajasthan">
+            <div class="p-4">
+              <h4 class="font-semibold">Rajasthan</h4>
+              <p class="text-sm muted mt-1">Palaces, deserts and cultural heritage.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a href="#itineraries" class="text-xs px-3 py-2 rounded-full bg-[#06b6d4] text-black">Explore</a>
+                <span class="text-xs muted">Heritage tours</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARIES (sample list with cards) -->
+    <section id="itineraries" class="pt-12 pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-semibold">Sample Itineraries</h3>
+          <div class="text-sm muted">Customizable, private & group options</div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div data-aos="fade-up" class="glass p-6 rounded-2xl lift reveal">
+            <h4 class="text-lg font-semibold">Sikkim Scenic — 6 Nights</h4>
+            <p class="mt-2 muted text-sm">Gangtok • Tsomgo Lake • Nathula • North Sikkim (Lachung • Yumthang)</p>
+            <ul class="mt-3 text-sm muted space-y-1">
+              <li>• Accommodation: Boutique hotels & mountain lodges</li>
+              <li>• Transport: Private car with driver</li>
+              <li>• Activities: Local culture, short treks, monasteries</li>
+            </ul>
+            <div class="mt-4 flex gap-2">
+              <a href="#booking" class="px-4 py-2 rounded-md bg-[#06b6d4] text-black text-sm">Enquire</a>
+              <a href="#" class="px-4 py-2 rounded-md border border-white/8 text-sm muted">View Detailsf</a>
+            </div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="40" class="glass p-6 rounded-2xl lift reveal">
+            <h4 class="text-lg font-semibold">Darjeeling & Dooars — 4 Nights</h4>
+            <p class="mt-2 muted text-sm">Darjeeling • Tea Estates • Dooars Wildlife</p>
+            <ul class="mt-3 text-sm muted space-y-1">
+              <li>• Includes: Jungle safari, tea factory visits</li>
+              <li>• Optional: Toy train experience</li>
+            </ul>
+            <div class="mt-4 flex gap-2">
+              <a href="#booking" class="px-4 py-2 rounded-md bg-[#06b6d4] text-black text-sm">Enquire</a>
+              <a href="#" class="px-4 py-2 rounded-md border border-white/8 text-sm muted">View Details</a>
+            </div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="80" class="glass p-6 rounded-2xl lift reveal">
+            <h4 class="text-lg font-semibold">Andaman Dive & Relax — 5 Nights</h4>
+            <p class="mt-2 muted text-sm">Port Blair • Havelock Island • Radhanagar Beach</p>
+            <ul class="mt-3 text-sm muted space-y-1">
+              <li>• Activities: Snorkeling, diving, island hopping</li>
+              <li>• Stays: Beach resorts & cottages</li>
+            </ul>
+            <div class="mt-4 flex gap-2">
+              <a href="#booking" class="px-4 py-2 rounded-md bg-[#06b6d4] text-black text-sm">Enquire</a>
+              <a href="#" class="px-4 py-2 rounded-md border border-white/8 text-sm muted">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOTELS PARTNER SHOWCASE -->
+    <section id="hotels" class="pt-12 pb-10 bg-gradient-to-b from-transparent to-[rgba(2,8,12,0.7)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-semibold">Partner Hotels & Stays</h3>
+          <div class="text-sm muted">500+ properties — boutique to premium</div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Hotel card -->
+          <div data-aos="fade-up" class="glass p-4 rounded-2xl lift reveal">
+            <img src="https://images.unsplash.com/photo-1501117716987-c8e63f2b1d39?q=80&w=1300&auto=format&fit=crop" alt="hotel" class="w-full h-36 object-cover rounded-lg">
+            <div class="mt-3">
+              <div class="font-semibold">Hilltop Residency</div>
+              <div class="text-sm muted">Gangtok — boutique comfortable rooms</div>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <a class="px-3 py-2 rounded-md bg-[#06b6d4] text-black text-sm" href="#booking">Book</a>
+              <a class="px-3 py-2 rounded-md border border-white/8 text-sm muted" href="#">Details</a>
+            </div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="40" class="glass p-4 rounded-2xl lift reveal">
+            <img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?q=80&w=1300&auto=format&fit=crop" alt="hotel" class="w-full h-36 object-cover rounded-lg">
+            <div class="mt-3">
+              <div class="font-semibold">Sea Breeze Resort</div>
+              <div class="text-sm muted">Andaman — beachfront</div>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <a class="px-3 py-2 rounded-md bg-[#06b6d4] text-black text-sm" href="#booking">Book</a>
+              <a class="px-3 py-2 rounded-md border border-white/8 text-sm muted" href="#">Details</a>
+            </div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="80" class="glass p-4 rounded-2xl lift reveal">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1300&auto=format&fit=crop" alt="hotel" class="w-full h-36 object-cover rounded-lg">
+            <div class="mt-3">
+              <div class="font-semibold">Valley View Inn</div>
+              <div class="text-sm muted">Darjeeling — cozy & scenic</div>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <a class="px-3 py-2 rounded-md bg-[#06b6d4] text-black text-sm" href="#booking">Book</a>
+              <a class="px-3 py-2 rounded-md border border-white/8 text-sm muted" href="#">Details</a>
+            </div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="120" class="glass p-4 rounded-2xl lift reveal">
+            <img src="https://images.unsplash.com/photo-1568495248636-6432b3ce6e8a?q=80&w=1300&auto=format&fit=crop" alt="hotel" class="w-full h-36 object-cover rounded-lg">
+            <div class="mt-3">
+              <div class="font-semibold">Royal Desert Camp</div>
+              <div class="text-sm muted">Rajasthan — heritage stay</div>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <a class="px-3 py-2 rounded-md bg-[#06b6d4] text-black text-sm" href="#booking">Book</a>
+              <a class="px-3 py-2 rounded-md border border-white/8 text-sm muted" href="#">Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="pt-12 pb-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-6">
+          <h3 class="text-2xl font-semibold">What Travellers Say</h3>
+          <p class="text-sm muted mt-2">Real feedback from customers who've traveled with us</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div data-aos="fade-up" class="glass p-6 rounded-2xl testi reveal lift">
+            <div class="flex gap-4 items-start">
+              <div class="w-20 h-20 bg-[url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop')] bg-cover rounded-lg shadow-md"></div>
+              <div>
+                <div class="quote-mark">“</div>
+                <p class="mt-1 text-lg">We had an unforgettable Sikkim trip. Tus Viages arranged seamless transfers and boutique stays. Highly recommended.</p>
+                <div class="mt-3 muted text-sm">— Animesh Sarkar, Siliguri</div>
+              </div>
+            </div>
+          </div>
+
+          <div data-aos="fade-up" data-aos-delay="40" class="glass p-6 rounded-2xl testi reveal lift">
+            <div class="flex gap-4 items-start">
+              <div class="w-20 h-20 bg-[url('https://images.unsplash.com/photo-1545996124-1b4f9b1f6b58?q=80&w=600&auto=format&fit=crop')] bg-cover rounded-lg shadow-md"></div>
+              <div>
+                <div class="quote-mark">“</div>
+                <p class="mt-1 text-lg">Professional and attentive — the team curated a great family package to Meghalaya and Assam. Kids loved the experience.</p>
+                <div class="mt-3 muted text-sm">— Priya & family</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="glass p-4 rounded-lg lift reveal" data-aos="fade-up" data-aos-delay="80">
+            <p class="text-sm muted">“Excellent hotel selection and friendly staff.”</p>
+            <div class="mt-2 text-xs muted">— Corporate client</div>
+          </div>
+          <div class="glass p-4 rounded-lg lift reveal" data-aos="fade-up" data-aos-delay="100">
+            <p class="text-sm muted">“Very flexible with itinerary tweaks and local guides.”</p>
+            <div class="mt-2 text-xs muted">— Adventure traveler</div>
+          </div>
+          <div class="glass p-4 rounded-lg lift reveal" data-aos="fade-up" data-aos-delay="120">
+            <p class="text-sm muted">“On-time transport and excellent local knowledge.”</p>
+            <div class="mt-2 text-xs muted">— Senior traveler</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <!-- FAQ -->
+    <section id="faq" class="pt-12 pb-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h3 class="text-2xl font-semibold mb-4">Frequently Asked Questions</h3>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <details class="glass p-4 rounded-2xl lift reveal" data-aos="fade-up">
+            <summary class="font-semibold">Do you provide custom itineraries?</summary>
+            <p class="mt-2 muted text-sm">Yes — all itineraries are fully customizable. Tell us your dates, interests and budget and we'll do the rest.</p>
+          </details>
+
+          <details class="glass p-4 rounded-2xl lift reveal" data-aos="fade-up" data-aos-delay="40">
+            <summary class="font-semibold">How do I book a package?</summary>
+            <p class="mt-2 muted text-sm">Use the booking form below or call/WhatsApp our team. We will confirm availability and send a booking link/invoice.</p>
+          </details>
+
+          <details class="glass p-4 rounded-2xl lift reveal" data-aos="fade-up" data-aos-delay="80">
+            <summary class="font-semibold">What about safety & cancellation?</summary>
+            <p class="mt-2 muted text-sm">We prioritize safety and follow local guidelines. Cancellation policies vary by package — we provide transparent T&Cs during booking.</p>
+          </details>
+
+          <details class="glass p-4 rounded-2xl lift reveal" data-aos="fade-up" data-aos-delay="120">
+            <summary class="font-semibold">Do you provide group discounts?</summary>
+            <p class="mt-2 muted text-sm">Yes. We offer special pricing for groups, corporate bookings and long-duration charters. Contact us with your group details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section id="booking" class="pt-12 pb-12 bg-gradient-to-b from-transparent to-[rgba(2,8,12,0.8)]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass p-6 rounded-2xl lift reveal" data-aos="fade-up">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-semibold">Request a Quote / Book a Package</h3>
+            <div class="text-sm muted">We will get back within 24 hours</div>
+          </div>
+
+          <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-2 gap-3" onsubmit="handleBooking(event)">
+            <input type="text" id="bname" placeholder="Full name" required class="px-4 py-3 rounded-md bg-transparent border border-white/6">
+            <input type="email" id="bemail" placeholder="Email" required class="px-4 py-3 rounded-md bg-transparent border border-white/6">
+            <input type="tel" id="bphone" placeholder="Phone / WhatsApp" required class="px-4 py-3 rounded-md bg-transparent border border-white/6">
+            <select id="bdestination" class="px-4 py-3 rounded-md bg-transparent border border-white/6">
+              <option>Select Destination / Region</option>
+              <option>Sikkim</option>
+              <option>Darjeeling & Dooars</option>
+              <option>Meghalaya & Assam</option>
+              <option>Andaman</option>
+              <option>Uttarakhand & Himachal</option>
+              <option>Kashmir</option>
+              <option>Rajasthan</option>
+              <option>Nepal & Bhutan</option>
+              <option>International (Bali/Dubai/Singapore)</option>
+            </select>
+
+            <textarea id="bmessage" rows="3" placeholder="Tell us your travel dates, group size and preferences" class="px-4 py-3 rounded-md bg-transparent border border-white/6 md:col-span-2"></textarea>
+
+            <div class="md:col-span-2 flex items-center gap-3">
+              <button type="submit" class="px-5 py-3 rounded-md bg-gradient-to-r from-[#06b6d4] to-[#0ea5c9] text-black font-semibold">Send Request</button>
+              <a href="https://wa.me/919933676066?text=Hello%20Tus%20Viages%2C%20I%20want%20to%20book%20a%20trip" target="_blank" rel="noopener" class="px-4 py-3 rounded-md border border-white/8 muted">Message on WhatsApp</a>
+              <div id="bookingStatus" class="ml-auto text-sm muted"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact" class="pt-12 pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+          <div class="reveal" data-aos="fade-up">
+            <div class="flex items-center gap-3">
+              <img src="companylogo.jpg" alt="Tus Viages logo" class="h-14 w-14 rounded-md object-contain shadow" onerror="this.onerror=null; this.src='/mnt/data/d2bad654-be07-42d3-82f5-d4fc5f656c16.png'">
+              <div>
+                <div class="font-semibold text-white">Tus Viages</div>
+                <div class="text-sm muted">Siliguri, West Bengal</div>
+              </div>
+            </div>
+            <p class="mt-4 muted text-sm">Registered DMC and travel organisers. Tailored journeys across India & abroad. Quality stays, local expertise, and safe travel experiences.</p>
+
+            <div class="mt-4">
+              <div class="text-sm muted">Email</div>
+              <a class="block text-sm text-[#06b6d4] hover:underline" href="mailto:animesh2013sarkar@gmail.com">animesh2013sarkar@gmail.com</a>
+              <div class="text-sm muted mt-2">Phone</div>
+              <a class="block text-sm text-[#06b6d4]" href="tel:+919933676066">+91 99336 76066</a>
+              <div class="text-sm muted mt-2">Address</div>
+              <div class="text-sm muted">Siliguri, West Bengal, India</div>
+            </div>
+          </div>
+
+          <div class="reveal" data-aos="fade-up" data-aos-delay="40">
+            <h4 class="text-lg font-semibold">Quick Links</h4>
+            <ul class="mt-3 space-y-2 text-sm muted">
+              <li><a href="#destinations" class="hover:text-white">Destinations</a></li>
+              <li><a href="#itineraries" class="hover:text-white">Itineraries</a></li>
+              <li><a href="#hotels" class="hover:text-white">Hotels</a></li>
+              <li><a href="#testimonials" class="hover:text-white">Testimonials</a></li>
+              <li><a href="#booking" class="hover:text-white">Book & Enquire</a></li>
+            </ul>
+          </div>
+
+          <div class="reveal" data-aos="fade-up" data-aos-delay="80">
+            <h4 class="text-lg font-semibold">Find Us</h4>
+            <div class="mt-3 map-wrap glass p-3 rounded-lg">
+              <!-- Replace src with real Google Maps embed if you have the address -->
+              <iframe class="" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.123456789!2d88.0000!3d26.7167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e4b0e3368a69ab%3A0x0000000000000000!2sSiliguri!5e0!3m2!1sen!2sin!4v0000000000000" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Tus Viages - Siliguri"></iframe>
+            </div>
+            <div class="mt-3 text-sm muted">Office hours: Mon - Sat • 9:30 AM - 6:00 PM</div>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/6 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm muted">
+          <div>© <span id="year"></span> Tus Viages — All rights reserved.</div>
+          <div>Designed by <a class="footer-link" href="https://www.talentronaut.in/" target="_blank" rel="noopener noreferrer">Talentronaut Technologies</a></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- SCRIPTS: AOS, interactions -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // init AOS
+    AOS.init({ duration: 700, once: true });
+
+    // mobile menu toggle
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+    mobileBtn?.addEventListener('click', function() {
+      const open = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !open);
+      iconClose.classList.toggle('hidden', open);
+    });
+
+    // reveal on scroll (fallback)
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Booking simulation
+    function handleBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('bname').value.trim();
+      const email = document.getElementById('bemail').value.trim();
+      const phone = document.getElementById('bphone').value.trim();
+      const dest = document.getElementById('bdestination').value;
+      const message = document.getElementById('bmessage').value.trim();
+      const status = document.getElementById('bookingStatus');
+
+      if (!name || !email || !phone) {
+        status.textContent = 'Please complete name, email and phone.';
+        status.className = 'text-sm text-red-400';
+        return;
+      }
+
+      status.textContent = 'Sending request...';
+      status.className = 'text-sm muted';
+
+      // simulated send
+      setTimeout(() => {
+        status.textContent = 'Thanks! We received your request. Our team will contact you shortly.';
+        status.className = 'text-sm text-green-300';
+        document.getElementById('bookingForm').reset();
+      }, 1000);
+    }
+
+    // copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Respect reduced-motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('*').forEach(el => el.style.animation = 'none');
+    }
+  </script>
+
+  <!-- Helpful comments:
+       - Replace placeholder images with your own photos for branding & faster loading.
+       - To enable real booking, replace handleBooking with an AJAX POST to your backend or a Formspree/EmailJS endpoint.
+       - Swap the Google Maps iframe src to your office coordinates for accurate embedding.
+       - companylogo.jpg is required in the same folder as this file. If you supply alternate images I can wire them in.
+  -->
+
+</body>
+</html>
